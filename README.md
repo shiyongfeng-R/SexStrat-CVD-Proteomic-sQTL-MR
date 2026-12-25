@@ -1,33 +1,21 @@
-# Sex-Stratified Proteomic Mendelian Randomization & Affinity-Platform PAV/sQTL Audit (V3)
+# Sex-Stratified Cardiovascular Proteomic MR & Cross-Platform Affinity-Bias Audit (V4 — Genome Medicine)
 
-Reproducibility repository for:
-**"Affinity-platform discordance and protein-altering variants in sex-stratified proteomic Mendelian randomization of atrial fibrillation, heart failure, and stroke"**
+## Overview
+This repository contains the portable downstream reproducibility scripts and derived summary tables supporting the V4 *Genome Medicine* manuscript:
+> *Cross-platform affinity-bias auditing in sex-stratified cardiovascular proteomic Mendelian randomization: protein-altering variants, splicing QTLs, and multi-gate target triage*
 
-## Data Use Agreement (DUA) Compliance
-Raw per-variant exposure summary statistics from Koprulu et al. (*Nat. Commun.* **16**, 4001, 2025; UK Biobank Olink Explore 3072 and Fenland SomaScan v4) are **NOT** redistributed here. All shipped derived tables strictly omit `beta_exp`, `se_exp`, `eaf_exp`, `beta_out`, `se_out`, and `F_stat` so that raw Koprulu per-variant effects cannot be back-calculated.
+## Scope of Reproducibility & Data-Use Boundary
+- **What this archive reproduces:** Running `python3 scripts/reproduce_all_v4_stats.py --data-dir results` reproduces all downstream statistical analyses directly from derived tables:
+  1. 24,888 sex-stratified cis-MR P-values and grouped/global Benjamini-Hochberg FDR q-values (1st-order & 2nd-order delta SE).
+  2. 11,544 female-versus-male sex-heterogeneity Z, P, and BH FDR q-values.
+  3. 5,000-iteration **UniProt-clustered** (518 clusters) and **1 Mb locus-clustered** (400 clusters) paired bootstraps (seed = 827) for pooled, F-statistic tertile, and LD strata plus paired contrasts.
+  4. LD-missingness (903/3,458) vs. direct PAV 2x2 Fisher exact test and 3 discordance-enrichment Fisher exact tests.
+  5. Complete 12-protein predefined stroke reference audit (Yao et al., *Stroke* 2025 [PMID: 40304040] + Elmore et al., *Stroke* 2024 [PMID: 39038097 / PMC11259242]).
+- **What requires authorized source archives:** Raw sex-specific pGWAS extraction (7,476 planned Koprulu et al. tasks: 56 pre-cached + 7,420 streamed; 6,652 extracted, 824 absent, 0 errors), allele harmonization, Ensembl VEP / GTEx v10 SuSiE sQTL annotation, 1000 Genomes EUR LD lookups, Bayesian colocalization, and external GWAS extraction rely on original cohort summary archives (Koprulu et al. 2025, UK Biobank Neale Lab, GBMI, GTEx v10, Nielsen et al., HERMES, GIGASTROKE).
+- **Data-use notice:** Raw exposure columns (`beta_exp`, `se_exp`, `eaf_exp`, `beta_out`, `se_out`, `F_stat`) are omitted from derived tables. Because `F = beta_MR^2 / (SE_2nd^2 - SE_1st^2)` is algebraically recoverable from derived MR columns, redistribution of derived tables remains subject to verification of the applicable Koprulu et al. data-use terms.
 
-## One-Command Clean-Room Reproduction (<15 seconds)
-All headline statistics—24,888 grouped/global BH FDRs (1st- and 2nd-order), 11,544 sex-heterogeneity tests, 56 stratified 5,000× paired bootstrap concordances (`seed=827`), 24 sQTL PIP sensitivity tests (`any`, `PIP > 0.01`, `PIP > 0.10`), and 3 Fisher exact OR/RR discordance enrichment tests—can be reproduced directly from the shipped DUA-clean derived tables:
-
+## Quick Start
 ```bash
 pip install -r requirements.txt
-python3 scripts/reproduce_all_v3_stats.py --data-dir ./results
+python3 scripts/reproduce_all_v4_stats.py --data-dir results
 ```
-
-## Shipped Derived Tables (`results/`)
-- `v3_mr_all_derived_dua_clean.tsv.gz`: All 24,888 true sex-specific derived MR records (0% sex-combined fallback).
-- `v3_sex_het_all_derived_dua_clean.tsv.gz`: All 11,544 derived female-vs-male heterogeneity tests (0 passing FDR).
-- `v3_bootstrap_input_distinct_pairs.tsv.gz`: Complete 5,163-pair cross-platform Z-score, LD, 1 Mb locus rank, direct PAV, and sQTL PIP input table for exact 5,000× bootstrap reproduction.
-- `v3_concordance_stratified_boot5000.tsv`: 56 stratified 5,000× paired bootstrap concordance summaries.
-- `v3_sqtl_pip_sensitivity.tsv`: Sequential sQTL sensitivity across `any SuSiE`, `PIP > 0.01`, and `PIP > 0.10`.
-- `v3_matched_ld_fstat_maf_benchmark.tsv`: Matched F-statistic tertile and LD-stratified PAV concordance benchmarks.
-- `v3_external_nominal_replication_rates.tsv`: Raw single-platform nominal replication rates (clean vs direct PAV) across Nielsen AF, HERMES HF, and GIGASTROKE.
-- `v3_positive_control_triage_benchmark.tsv`: Multi-gate triage benchmark anchored on published positive-control stroke loci (FGF5, GRK5; Yao et al., *Stroke* 2025, PMID: 40304040; Elmore et al., *Stroke* 2024, PMID: 39038097).
-- `v3_external_gwas_validation.tsv`, `v3_external_target_replication.tsv`, `v3_coloc_strict_tiers.tsv`, `v3_discordance_enrichment_or_rr.tsv`.
-
-## Scripts (`scripts/`)
-All scripts use relative paths / CLI arguments with zero hardcoded absolute paths:
-- `reproduce_all_v3_stats.py`: Standalone clean-room verifier (`--data-dir`).
-- `v3_01_sensitivity_benchmark_and_dua_tables.py`: Generates sQTL PIP sensitivity, matched F-stat/LD benchmarks, and DUA-clean derived exports from local authorized raw V2 outputs (`--v2-res --v3-out --repo-res`).
-- `build_all_v3_figures.py`: Generates Figures 1–4 and the illustrated Graphical Abstract (`--v2-res --out-dir`).
-- `build_v3_submission_pack.py`: Generates Manuscript, Cover Letter, SI, and SD1–SD10 XLSX (`--v2-res --v3-res --out-dir`).

@@ -1,0 +1,5 @@
+audit_item	count_num	count_den	rate_pct	comparator_num	comparator_den	comparator_rate_pct	or_val	p_val	note
+LD_missing_vs_PAV_2x2_Fisher	382	903	42.3	490	2555	19.18	3.089936934466685	1.8672435096148165e-40	LD missing (903/3,458, 26.1%) has 42.30% PAV vs 19.18% in LD-available (2,555/3,458); pairwise_ld_status=not_in_1kg_or_far
+MR_VEP_unknown_rows	4	24888	0.0161	24884	24888	99.9839			4/24,888 MR rows have vep_status=unknown and is_sqtl=NaN (sqtl_max_pip coded as 0.0); excluded from known-VEP concordance pairs (both_vep_known filter)
+Bootstrap_pairs_VEP_unknown_excluded	4	3462	0.1155	3458	3462	99.8845			4 distinct-SNP pairs excluded due to unknown VEP status (3,462 -> 3,458 known-VEP distinct pairs)
+Koprulu_stream_manifest_total_planned	6652	7476	88.98	824	7476	11.02			7,476 planned sex-specific pGWAS extraction tasks (56 pre-cached + 7,420 streamed in main batch; 0 transport errors; 6,652 ok, 824 index SNP not_found)

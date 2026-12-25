@@ -1,0 +1,33 @@
+{
+  "n_mr_total": 24888,
+  "n_distinct_known_vep_pairs": 3458,
+  "n_unique_uniprots": 518,
+  "n_unique_loci_1mb": 400,
+  "koprulu_manifest": {
+    "planned": 7476,
+    "pre_cached": 56,
+    "streamed_batch": 7420,
+    "ok": 6652,
+    "not_found": 824,
+    "errors": 0
+  },
+  "ld_missing_vs_pav": {
+    "ld_missing_n": 903,
+    "ld_missing_pav": 382,
+    "ld_missing_pav_pct": 42.3,
+    "ld_avail_n": 2555,
+    "ld_avail_pav": 490,
+    "ld_avail_pav_pct": 19.18,
+    "or": 3.089936934466685,
+    "p": 1.8672435096148165e-40
+  },
+  "predefined_stroke_12": {
+    "total": 12,
+    "testable": 12,
+    "recovered_all_6_gates": 2,
+    "nominal_p2_lt_005": 8,
+    "pav_flagged": 1,
+    "yao_concordant_best_sex": 10,
+    "yao_total_with_dir": 10
+  }
+}
