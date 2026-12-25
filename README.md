@@ -1,28 +1,38 @@
-# Cross-Platform Sex-Stratified Proteomic Mendelian Randomization with PAV and GTEx v10 sQTL Triage
+# Affinity-Platform Discordance and Protein-Altering Variants in Sex-Stratified Proteomic MR
 
-Reproducible analysis code and non-redistributed summary result tables accompanying:
+Reproducible analysis code and DUA-compliant derived summary tables for:
 
-> **Cross-Platform Sex-Stratified Proteomic Mendelian Randomization with Splicing and Protein-Altering Variant Triage Prioritizes Causal Targets for Atrial Fibrillation, Heart Failure, and Stroke**  
-> Meijia Liu, MD; Yihang Song, MD; Xin Zheng, MD; Yongfeng Shi, MD, PhD*  
-> The Second Hospital of Jilin University, Changchun, China.
-
-## Key Results
-
-- **28,053** sex-stratified cis-pQTL MR tests across UK Biobank Olink (1,995 instruments) and zero-overlap Fenland SomaScan (1,743 instruments; 883 shared UniProt proteins) against European sex-stratified atrial fibrillation (Neale Lab UKB I48), heart failure (GBMI), all-stroke (GBMI), and cerebral infarction (Neale Lab I63).
-- **Ensembl VEP PAV + 6-tissue GTEx v10 SuSiE sQTL triage** improves cross-platform MR Z-score concordance across all **8/8** outcome-by-sex strata (Δr = +0.065 to +0.123, all paired bootstrap P ≤ 0.005), reduces opposite-sign discordance **8.36-fold** (Fisher P = 0.00705), and resolves **8/9** discordant protein–outcome pairs.
-- **Sex-specific ±500 kb colocalization (coloc.abf)** prioritizes **7 Tier-1 causal targets** (FGF5, GRK5, CFL2, PELO, APOH, NRCAM, SMOC1; PP4 = 0.794–0.998) while pruning **3 LD hitchhikers** (PMVK, TES, CDKN1A; PP3 ≥ 0.994) and flagging opposite-direction CXCL1 risk in HF.
+> **Liu M, Song Y, Zheng X, Shi Y.** *Affinity-platform discordance and protein-altering variants in sex-stratified proteomic Mendelian randomization of atrial fibrillation, heart failure, and stroke.*
 
 ## Data-Use Agreement (DUA) Compliance
+- In strict compliance with Koprulu et al. (*Nat. Commun.* 16, 4001, 2025; doi:10.1038/s41467-025-59034-4), **raw per-variant pGWAS summary statistics are NOT redistributed**.
+- All derived summary TSV files in `results/` have been audited and stripped of raw per-variant exposure columns (`beta_exp`, `se_exp`, `eaf_exp`).
 
-In strict compliance with the Koprulu et al. (2025) Data Usage Agreement (https://omicscience.org/data_usage_agreement.php):
-1. UK Biobank Olink and Fenland SomaScan summary statistics are **never meta-analyzed together**.
-2. **No raw pGWAS or outcome GWAS files are redistributed** in this repository. Download the original public datasets directly from their official repositories:
-   - **Koprulu et al. 2025 Sex-Specific pGWAS** (UKB Olink & Fenland SomaScan): https://omicscience.charite.de/Sexspecific_pGWAS/ (Zenodo: 15061672)
-   - **GBMI EUR Sex-Stratified HF & All-Stroke** (GWAS Catalog): GCST90399715, GCST90399716, GCST90399734, GCST90399735
-   - **Neale Lab UKB Round 2 Sex-Stratified I48 & I63**: https://broad-ukb-sumstats-us-east-1.s3.amazonaws.com/round2/
-   - **GTEx v10 SuSiE sQTL 95% Credible Sets**: https://storage.googleapis.com/adult-gtex/bulk-qtl/v10/susie-qtl/GTEx_v10_SuSiE_sQTL.tar
+## Reproducible Environment
+Install Python 3.11+ dependencies:
+```bash
+pip install -r requirements.txt
+```
 
-## Repository Structure
+## Step-by-Step Full Raw-Data Reproduction
+1. **Download Public Input Datasets:**
+   - **Koprulu et al. (2025) sex-specific pGWAS** (UKB Olink Explore 3072 & Fenland SomaScan v4, 7,420 files): https://doi.org/10.1038/s41467-025-59034-4
+   - **Discovery Outcomes:** UK Biobank Neale Lab sex-stratified ICD-10 `I48` and `I63`; GBMI sex-stratified HF and Stroke (https://www.globalbiobankmeta.org/).
+   - **External European Validation GWAS:** Nielsen AF (`GCST006414`), HERMES HF (`GCST009541`), GIGASTROKE EUR (`GCST90104539`) from GWAS Catalog.
+   - **Annotations:** Ensembl VEP GRCh38, GTEx v10 SuSiE fine-mapped sQTLs (6 cardiometabolic/vascular tissues), 1000 Genomes Phase 3 EUR LD reference.
+2. **Run Pipeline Scripts in Order:**
+   ```bash
+   python3 scripts/v2_01_stream_all_koprulu_sex_specific.py
+   python3 scripts/v2_02_fix_annotations_and_ld.py
+   python3 scripts/v2_03_run_full_v2_mr_and_concordance.py
+   python3 scripts/v2_04_coloc_and_v2_report.py
+   ```
 
-- `scripts/`: End-to-end Python pipeline (`01_` through `09_`) for instrument curation, sex-stratified MR, Koprulu streaming, VEP/GTEx v10 sQTL annotation, paired bootstrap concordance, `coloc.abf`, Open Targets tractability, publication figures, and submission pack generation.
-- `results/`: Non-redistributed downstream summary result tables (`phase1_*.tsv`, `phase2_*.tsv`, `*.json`).
+## Key V2 Benchmark Results
+- **True sex-specific primary MR:** 24,888 tests (0% sex-combined fallback).
+- **Distinct-SNP PAV exclusion:** Significant cross-platform concordance gain in **8/8** outcome-sex strata (`q_A = 0.0011-0.0208`, 5,000x paired bootstrap) and **GIGASTROKE** (`q_A = 0.0036`); sequential sQTL exclusion after PAV is **0/8** (`q_B = 0.7818`).
+- **Second-order delta SE & sex-heterogeneity:** 8 grouped 1st-order FDR hits trim to 3 (`FGF5`, `GRK5`, `MICB`); `0 / 11,544` matched sex-heterogeneity pairs pass FDR (`q_het < 0.05`).
+- **Strict dual-prior colocalization (`p12 = 1e-6`) + PAV audit:** Clean Tier-1 stroke candidates **FGF5** (`PP4 = 0.998 / 0.984`) and **GRK5** (`PP4 = 0.984 / 0.860`); **CFL2** colocalized (`0.979 / 0.822`) with borderline 2nd-order FDR (`q = 0.0992`); **APOH** (`rs1801689`) and **PELO** (`rs1499280`) flagged for orthogonal mass-spectrometry validation.
+
+## License
+MIT License (see `LICENSE`).
