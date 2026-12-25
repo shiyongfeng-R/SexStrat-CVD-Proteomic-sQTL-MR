@@ -1,0 +1,10 @@
+gene	outcome	benchmark_class	pass_1st_fdr	pass_2nd_fdr	pass_direct_pav	pass_coloc_1e6	pass_addl_gwas_dir_p05	final_v3_tier
+FGF5	Stroke_GBMI (Male)	Published Positive Control (Yao Stroke 2025 PMID:40304040; Elmore Stroke 2024 PMID:39038097)	True	True	True	True	True	Positive-Control Benchmark (All 5 Gates Passed)
+GRK5	Stroke_GBMI (Female)	Published Positive Control (Yao Stroke 2025 PMID:40304040)	True	True	True	True	True	Positive-Control Benchmark (All 5 Gates Passed)
+CFL2	AF_Neale_I48 (Male)	Colocalized Candidate (2nd-Order Borderline q=0.0992)	True	False	True	True	True	Coloc Pass / 2nd-Order Borderline
+PELO	Stroke_GBMI (Male)	Known PAV-Flagged Locus (rs1499280; orthogonal MS needed)	True	False	False	True	False	PAV-Flagged / 2nd-Order Attenuated
+APOH	AF_Neale_I48 (Male; prior V1)	Known Epitope PAV Artifact (rs1801689 Cys325Gly; not V2 FDR)	False	False	False	False	False	PAV-Flagged Epitope Artifact
+MICB	Stroke_GBMI (Female)	MHC / PAV-Flagged Region (6p21.33; rs3134900)	True	True	False	False	False	MHC / PAV Caution
+PMVK	AF_Neale_I48 (Male)	LD Hitchhiker (1q21.3 KCNN3 locus; PP4<0.01)	True	False	True	False	True	Pruned LD Hitchhiker
+TES	AF_Neale_I48 (Male)	LD Hitchhiker / PAV (7q31.2 CAV1 locus; PP4<0.01)	True	False	False	False	True	Pruned LD Hitchhiker + PAV
+FKBPL	Stroke_GBMI (Female)	MHC Region / Non-Colocalized (6p21.32; PP4<0.05)	True	False	True	False	False	Pruned Non-Colocalized (MHC)
