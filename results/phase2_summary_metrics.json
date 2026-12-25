@@ -1,0 +1,111 @@
+{
+  "shared_uniprot_annotated": 838,
+  "either_pav_count": 201,
+  "either_sqtl_count": 117,
+  "either_pav_or_sqtl_count": 277,
+  "pooled_sign_disc_fisher_or": 8.36,
+  "pooled_sign_disc_fisher_p": 0.00705,
+  "discordant_pairs_total": 9,
+  "discordant_pairs_resolved": 8,
+  "tier1_coloc_pp4_gt_079_primary_sex": [
+    {
+      "gene": "CFL2",
+      "platform": "Fenland_SomaScan",
+      "outcome": "AF_Neale_I48",
+      "sex": "Male",
+      "PP4": 0.9787,
+      "PP4_over_34": 0.9788
+    },
+    {
+      "gene": "NRCAM",
+      "platform": "UKB_Olink",
+      "outcome": "AF_Neale_I48",
+      "sex": "Male",
+      "PP4": 0.9187,
+      "PP4_over_34": 0.9659
+    },
+    {
+      "gene": "GRK5",
+      "platform": "UKB_Olink",
+      "outcome": "Stroke_GBMI",
+      "sex": "Female",
+      "PP4": 0.984,
+      "PP4_over_34": 0.9906
+    },
+    {
+      "gene": "PELO",
+      "platform": "Fenland_SomaScan",
+      "outcome": "Stroke_GBMI",
+      "sex": "Male",
+      "PP4": 0.9764,
+      "PP4_over_34": 0.9797
+    },
+    {
+      "gene": "FGF5",
+      "platform": "UKB_Olink",
+      "outcome": "Stroke_GBMI",
+      "sex": "Male",
+      "PP4": 0.9984,
+      "PP4_over_34": 0.9984
+    },
+    {
+      "gene": "SMOC1",
+      "platform": "UKB_Olink",
+      "outcome": "HF_GBMI",
+      "sex": "Male",
+      "PP4": 0.9041,
+      "PP4_over_34": 0.983
+    },
+    {
+      "gene": "SMOC1",
+      "platform": "Fenland_SomaScan",
+      "outcome": "HF_GBMI",
+      "sex": "Male",
+      "PP4": 0.7935,
+      "PP4_over_34": 0.9581
+    },
+    {
+      "gene": "APOH",
+      "platform": "UKB_Olink",
+      "outcome": "HF_GBMI",
+      "sex": "Male",
+      "PP4": 0.9431,
+      "PP4_over_34": 0.9932
+    },
+    {
+      "gene": "APOH",
+      "platform": "Fenland_SomaScan",
+      "outcome": "HF_GBMI",
+      "sex": "Male",
+      "PP4": 0.9396,
+      "PP4_over_34": 0.9926
+    }
+  ],
+  "rejected_ld_hitchhiking_pp3_gt_099": [
+    {
+      "gene": "TES",
+      "platform": "Fenland_SomaScan",
+      "outcome": "AF_Neale_I48",
+      "sex": "Male",
+      "PP3": 0.9965,
+      "PP4": 0.002
+    },
+    {
+      "gene": "PMVK",
+      "platform": "UKB_Olink",
+      "outcome": "AF_Neale_I48",
+      "sex": "Male",
+      "PP3": 0.9941,
+      "PP4": 0.0058
+    },
+    {
+      "gene": "CDKN1A",
+      "platform": "UKB_Olink",
+      "outcome": "HF_GBMI",
+      "sex": "Male",
+      "PP3": 1.0,
+      "PP4": 0.0
+    }
+  ],
+  "druggable_targets_sm_or_ab": 13
+}
